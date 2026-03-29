@@ -1,0 +1,134 @@
+:root {
+    --text-color: #fff;
+    --accent-color: #d4af37; /* Gold accent for premium feel */
+    --bg-color: #000;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    overscroll-behavior: none;
+}
+
+/* Premium Typography */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+/* 
+ * This container establishes the scrollable region for the animation.
+ * Because we have 80 frames, ~4 viewport heights gives a comfortable scrolling speed.
+ */
+.animation-container {
+    position: relative;
+    height: 400vh;
+}
+
+/* Canvas is pinned to the screen throughout the scroll entirely */
+canvas {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* Content overlays on top of the pinned canvas */
+.content {
+    position: relative;
+    z-index: 2;
+    margin-top: -100vh; /* Shift back over the sticky element */
+    pointer-events: none; /* Let clicks pass back to canvas if required */
+}
+
+/* Text sections */
+.step {
+    height: 100vh; /* Each piece of text sits inside a full-height container */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    pointer-events: auto; /* Re-enable pointer events for buttons */
+}
+
+/* When a step is in view */
+.step.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: drop-shadow(0px 0px 20px rgba(0,0,0,0.8)); /* Enhance readability against image */
+}
+
+/* Text Details Styling */
+.step-0 h1 {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    background: linear-gradient(to bottom right, #ffffff, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.step-0 p, .step-1 p, .step-2 p {
+    font-size: 1.2rem;
+    color: #eaeaea;
+    font-weight: 300;
+    max-width: 450px;
+    line-height: 1.5;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.7);
+}
+
+.step-1 h2, .step-2 h2 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+/* Call to action button */
+.cta-button {
+    background: linear-gradient(135deg, var(--accent-color), #b6922a);
+    color: #111;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.cta-button:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 25px rgba(212, 175, 55, 0.5);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .step-0 h1 {
+        font-size: 3.2rem;
+    }
+    .step-1 h2, .step-2 h2 {
+        font-size: 2.2rem;
+    }
+    .step-0 p, .step-1 p, .step-2 p {
+        font-size: 1rem;
+        padding: 0 20px;
+    }
+    .cta-button {
+        padding: 15px 35px;
+        font-size: 1rem;
+    }
+}
